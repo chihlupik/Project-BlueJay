@@ -42,6 +42,15 @@ public class PlayerController : MonoBehaviour
     public float diveDecayRate = 0.5f;
     public float minDiveSpeed = 8f;
     
+    [Header("Dive Bounce Settings")]
+    public bool enableDiveBounce = true;
+    public float diveBounceCooldownDuration = 0.3f;
+    public float diveBounceSpeedMultiplier = 0.5f;
+    public float diveBounceUpwardForce = 1.5f;
+    public float diveBounceCheckDistance = 0.6f;
+    public float diveBounceRandomAngle = 20f;
+    public float minBounceSpeed = 5f; // Minimum speed REQUIRED to bounce (bounce only works ABOVE this speed)
+    
     [Header("Double Jump Settings")]
     public bool enableDoubleJump = true;
     public int maxAirJumps = 1;
@@ -158,6 +167,10 @@ public class PlayerController : MonoBehaviour
     private bool isDiveEnding = false;
     private float diveHeightOnStart;
     
+    // Dive bounce variables
+    private float diveBounceCooldown = 0f;
+    private bool hasBouncedThisDive = false;
+    
     private int airJumpsRemaining = 0;
     private bool hasDoubleJumped = false;
     private float doubleJumpCooldownTimer = 0f;
@@ -242,6 +255,7 @@ public class PlayerController : MonoBehaviour
         if (diveCooldownTimer > 0f) diveCooldownTimer -= Time.deltaTime;
         if (grappleCooldownTimer > 0f) grappleCooldownTimer -= Time.deltaTime;
         if (grappleJumpResetTimer > 0f) grappleJumpResetTimer -= Time.deltaTime;
+        if (diveBounceCooldown > 0f) diveBounceCooldown -= Time.deltaTime;
 
         // Reset grapple sound flag when cooldown ends
         if (grappleCooldownTimer <= 0f)
@@ -276,6 +290,7 @@ public class PlayerController : MonoBehaviour
             airJumpsRemaining = maxAirJumps;
             hasDoubleJumped = false;
             hasUsedDive = false;
+            hasBouncedThisDive = false;
         }
     }
     
@@ -289,6 +304,19 @@ public class PlayerController : MonoBehaviour
         if (isGrappling)
         {
             UpdateGrapple();
+            
+            // Check for wall bounce during grapple - only if moving fast enough
+            if (enableDiveBounce && diveBounceCooldown <= 0f && !isDiveEnding)
+            {
+                // Only bounce if we're moving fast enough
+                if (currentVelocity.magnitude > minBounceSpeed)
+                {
+                    if (CheckGrappleWallCollision())
+                    {
+                        BounceOffWallDuringGrapple();
+                    }
+                }
+            }
         }
         
         if (canCancelGrappleBoostWithJump && isGrappleBoosting && Input.GetButtonDown("Jump"))
@@ -485,7 +513,6 @@ public class PlayerController : MonoBehaviour
         // Play sound
         PlayJumpSound();
         
-        Debug.Log($"Jump Pad applied! Jump height: {jumpHeight}, Current Y velocity: {moveDirection.y}");
     }
     
     IEnumerator ResetGravityFlag()
@@ -617,6 +644,19 @@ public class PlayerController : MonoBehaviour
         float normalizedTime = 1f - (diveTimer / diveDuration);
         currentDiveSpeed = Mathf.Lerp(diveSpeed, minDiveSpeed, normalizedTime * diveDecayRate);
         
+        // === DIVE WALL BOUNCE CHECK ===
+        // Only bounce if we're moving fast enough (above minBounceSpeed)
+        if (enableDiveBounce && diveBounceCooldown <= 0f && !isDiveEnding)
+        {
+            if (currentDiveSpeed > minBounceSpeed) // ONLY bounce when speed is ABOVE the minimum
+            {
+                if (CheckDiveWallCollision())
+                {
+                    BounceOffWall();
+                }
+            }
+        }
+        
         if (!lockDiveDirection)
         {
             Vector2 input = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
@@ -728,6 +768,188 @@ public class PlayerController : MonoBehaviour
         return false;
     }
 
+    // ============ DIVE WALL BOUNCE METHODS ============
+    
+    bool CheckDiveWallCollision()
+    {
+        float checkDistance = diveBounceCheckDistance;
+        float sphereRadius = 0.3f;
+        Vector3 castOrigin = transform.position + Vector3.up * 0.2f;
+        
+        // Check in the dive direction
+        if (Physics.SphereCast(castOrigin, sphereRadius, diveDirection, out RaycastHit hit, checkDistance))
+        {
+            // Only bounce off walls (not floors or ceilings)
+            if (!hit.collider.isTrigger && Vector3.Angle(hit.normal, Vector3.up) > 60f)
+            {
+                return true;
+            }
+        }
+        
+        // Also check for side collisions (for corners and angled walls)
+        Vector3[] sideDirections = new Vector3[]
+        {
+            Quaternion.Euler(0, 30, 0) * diveDirection,
+            Quaternion.Euler(0, -30, 0) * diveDirection,
+            Quaternion.Euler(0, 15, 0) * diveDirection,
+            Quaternion.Euler(0, -15, 0) * diveDirection
+        };
+        
+        foreach (Vector3 dir in sideDirections)
+        {
+            if (Physics.SphereCast(castOrigin, sphereRadius * 0.7f, dir, out RaycastHit sideHit, checkDistance * 0.8f))
+            {
+                if (!sideHit.collider.isTrigger && Vector3.Angle(sideHit.normal, Vector3.up) > 60f)
+                {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+
+    // ============ GRAPPLE WALL BOUNCE METHODS ============
+    
+    bool CheckGrappleWallCollision()
+    {
+        float checkDistance = diveBounceCheckDistance * 0.8f;
+        float sphereRadius = 0.3f;
+        Vector3 castOrigin = transform.position + Vector3.up * 0.2f;
+        
+        // Get the current movement direction during grapple
+        Vector3 grappleMoveDirection = currentVelocity.normalized;
+        if (grappleMoveDirection.magnitude < 0.1f)
+            return false;
+        
+        // Check in the movement direction
+        if (Physics.SphereCast(castOrigin, sphereRadius, grappleMoveDirection, out RaycastHit hit, checkDistance))
+        {
+            // Only bounce off walls (not floors or ceilings)
+            if (!hit.collider.isTrigger && Vector3.Angle(hit.normal, Vector3.up) > 60f)
+            {
+                return true;
+            }
+        }
+        
+        // Also check for side collisions
+        Vector3[] sideDirections = new Vector3[]
+        {
+            Quaternion.Euler(0, 30, 0) * grappleMoveDirection,
+            Quaternion.Euler(0, -30, 0) * grappleMoveDirection,
+            Quaternion.Euler(0, 15, 0) * grappleMoveDirection,
+            Quaternion.Euler(0, -15, 0) * grappleMoveDirection
+        };
+        
+        foreach (Vector3 dir in sideDirections)
+        {
+            if (Physics.SphereCast(castOrigin, sphereRadius * 0.7f, dir, out RaycastHit sideHit, checkDistance * 0.8f))
+            {
+                if (!sideHit.collider.isTrigger && Vector3.Angle(sideHit.normal, Vector3.up) > 60f)
+                {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+
+    void BounceOffWallDuringGrapple()
+    {
+        // Prevent multiple bounces too quickly
+        if (diveBounceCooldown > 0f) return;
+        
+        // Get the current movement direction
+        Vector3 moveDir = currentVelocity.normalized;
+        if (moveDir.magnitude < 0.01f) return;
+        
+        // Reflect the movement direction horizontally
+        Vector3 horizontalMove = new Vector3(moveDir.x, 0, moveDir.z);
+        if (horizontalMove.magnitude < 0.01f) return;
+        
+        horizontalMove.Normalize();
+        
+        // Calculate bounce direction (reverse with some randomness)
+        Vector3 bounceDirection = -horizontalMove;
+        
+        // Add randomness to prevent getting stuck
+        float randomAngle = Random.Range(-diveBounceRandomAngle, diveBounceRandomAngle);
+        bounceDirection = Quaternion.Euler(0, randomAngle, 0) * bounceDirection;
+        bounceDirection.Normalize();
+        
+        // Apply the bounce to the current velocity
+        float currentSpeed = currentVelocity.magnitude;
+        float bouncedSpeed = currentSpeed * diveBounceSpeedMultiplier;
+        bouncedSpeed = Mathf.Max(bouncedSpeed, minBounceSpeed * 0.5f);
+        
+        // Set new velocity
+        currentVelocity = bounceDirection * bouncedSpeed;
+        moveDirection.x = currentVelocity.x;
+        moveDirection.z = currentVelocity.z;
+        
+        // Apply bounce cooldown
+        diveBounceCooldown = diveBounceCooldownDuration;
+        
+        // Add slight upward force to make it feel more dynamic
+        moveDirection.y += diveBounceUpwardForce * 0.5f;
+        
+        // Clamp upward force
+        if (moveDirection.y > 5f) moveDirection.y = 5f;
+        
+        // End the grapple to prevent getting pulled back into the wall
+        isGrappling = false;
+        
+        // Start grapple boost with the bounced direction
+        isGrappleBoosting = true;
+        grappleBoostTimer = grappleBoostDuration * 0.5f; // Shorter boost after bounce
+        grappleBoostDirection = bounceDirection;
+    }
+    
+    // ============ END GRAPPLE WALL BOUNCE METHODS ============
+
+    void BounceOffWall()
+    {
+        // Prevent multiple bounces too quickly
+        if (diveBounceCooldown > 0f) return;
+        
+        // Reflect the dive direction horizontally
+        Vector3 horizontalDive = new Vector3(diveDirection.x, 0, diveDirection.z);
+        if (horizontalDive.magnitude < 0.01f) return;
+        
+        horizontalDive.Normalize();
+        
+        // Calculate bounce direction (reverse with some randomness)
+        Vector3 bounceDirection = -horizontalDive;
+        
+        // Add randomness to prevent getting stuck
+        float randomAngle = Random.Range(-diveBounceRandomAngle, diveBounceRandomAngle);
+        bounceDirection = Quaternion.Euler(0, randomAngle, 0) * bounceDirection;
+        bounceDirection.Normalize();
+        
+        // Apply the bounce
+        diveDirection = bounceDirection;
+        
+        // Reduce speed for the bounce
+        float bouncedSpeed = currentDiveSpeed * diveBounceSpeedMultiplier;
+        currentDiveSpeed = Mathf.Max(bouncedSpeed, minDiveSpeed * 0.5f);
+        
+        // Apply bounce cooldown to prevent multiple bounces
+        diveBounceCooldown = diveBounceCooldownDuration;
+        hasBouncedThisDive = true;
+        
+        // Add slight upward force to make it feel more dynamic
+        moveDirection.y += diveBounceUpwardForce;
+        
+        // Clamp upward force so we don't fly too high
+        if (moveDirection.y > 5f) moveDirection.y = 5f;
+        
+        // Optional: Visual feedback - you can add particle effects or audio here
+        // PlayBounceSound();
+    }
+    
+    // ============ END DIVE WALL BOUNCE METHODS ============
+
     bool IsSlidingAllowed()
     {
         bool isMovingForward = Input.GetKey(KeyCode.W) || Input.GetAxis("Vertical") > 0.1f;
@@ -774,6 +996,8 @@ public class PlayerController : MonoBehaviour
         diveDirection = transform.forward;
         
         hasUsedDive = true;
+        hasBouncedThisDive = false;
+        diveBounceCooldown = 0f;
         
         if (diveForwardBoost > 1f) diveDirection *= diveForwardBoost;
         

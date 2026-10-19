@@ -478,11 +478,11 @@ MonoBehaviour:
   grappleLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  defaultCrosshairColor: {r: 1, g: 1, b: 1, a: 0}
+  defaultCrosshairColor: {r: 1, g: 1, b: 1, a: 0.19607843}
   grappleCrosshairColor: {r: 1, g: 1, b: 1, a: 1}
   defaultCrosshairSize: 0.1
-  maxGrappleCrosshairSize: 0.3
-  minGrappleCrosshairSize: 0.15
+  maxGrappleCrosshairSize: 0.5
+  minGrappleCrosshairSize: 0.1
 --- !u!1 &8033565872179192355
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,6 +798,13 @@ MonoBehaviour:
   useSmoothGravityIncrease: 1
   diveDecayRate: 1
   minDiveSpeed: 4.5
+  enableDiveBounce: 1
+  diveBounceCooldownDuration: 0.3
+  diveBounceSpeedMultiplier: 0
+  diveBounceUpwardForce: 1
+  diveBounceCheckDistance: 0.03
+  diveBounceRandomAngle: 20
+  minBounceSpeed: 7
   enableDoubleJump: 1
   maxAirJumps: 1
   doubleJumpSpeed: 4.5

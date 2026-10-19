@@ -127,6 +127,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4913793568057486886, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10
@@ -184,6 +200,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4913793568057486886, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -429,15 +461,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 5a7ca585a9b2b3c4587125916713263d, type: 2}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -505,7 +537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpHeight: 20
-  destroyOnTouch: 1
+  destroyOnTouch: 0
   respawnTime: 0
   touchEffect: {fileID: 0}
   gizmoColor: {r: 1, g: 0, b: 1, a: 1}
@@ -1033,6 +1065,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4913793568057486886, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12
@@ -1352,15 +1400,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 5a7ca585a9b2b3c4587125916713263d, type: 2}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1428,7 +1476,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpHeight: 20
-  destroyOnTouch: 1
+  destroyOnTouch: 0
   respawnTime: 0
   touchEffect: {fileID: 0}
   gizmoColor: {r: 1, g: 0, b: 1, a: 1}
@@ -1696,15 +1744,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 5a7ca585a9b2b3c4587125916713263d, type: 2}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1772,7 +1820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpHeight: 15
-  destroyOnTouch: 1
+  destroyOnTouch: 0
   respawnTime: 0
   touchEffect: {fileID: 0}
   gizmoColor: {r: 1, g: 0, b: 1, a: 1}
@@ -1877,6 +1925,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4913793568057486886, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -2486,15 +2550,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 5a7ca585a9b2b3c4587125916713263d, type: 2}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9206410655483330490, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2562,7 +2626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpHeight: 20
-  destroyOnTouch: 1
+  destroyOnTouch: 0
   respawnTime: 0
   touchEffect: {fileID: 0}
   gizmoColor: {r: 1, g: 0, b: 1, a: 1}
@@ -3093,6 +3157,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4913793568057486886, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6844811431491629504, guid: 4ee49046370ae064481c99c89fb72d2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2
@@ -3381,9 +3461,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1692595834132067573, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
+      propertyPath: destroyOnTouch
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3500434787014373519, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
       propertyPath: m_Name
       value: JumpPad
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245390260037147473, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245390260037147473, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245390260037147473, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8245390260037147473, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3558,12 +3654,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 7855139971255583270, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
-      propertyPath: lockDiveDirection
+      propertyPath: minBounceSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7855139971255583270, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      propertyPath: diveBounceUpwardForce
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7910271902563430660, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
-      propertyPath: zoomFOV
-      value: 45
+    - target: {fileID: 7855139971255583270, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      propertyPath: diveBounceCheckDistance
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 7855139971255583270, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      propertyPath: diveBounceSpeedMultiplier
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7910271902563430660, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
       propertyPath: defaultCrosshairColor.a

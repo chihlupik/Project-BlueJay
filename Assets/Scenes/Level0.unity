@@ -825,6 +825,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   footstepAudioSource: {fileID: 0}
   sfxAudioSource: {fileID: 0}
+--- !u!114 &989322042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989322033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f8938af395a7aff895080216d4ef2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  crouchKey: 304
+  crouchTiltAngle: 10
+--- !u!114 &989322049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989322033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70712d04b6e06a028b478f9df4f08a05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  diveKey: 113
+  diveSpeed: 18
+  diveDuration: 2.5
+  diveCooldown: 1
+  diveHeight: 0.5
+  diveGravityMultiplier: 0.08
+  enableDiveBounce: 1
+  minBounceSpeed: 5
 --- !u!1001 &1183711756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1311,6 +1345,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8421076372328126467, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
       insertIndex: -1
       addedObject: {fileID: 989322039}
+    - targetCorrespondingSourceObject: {fileID: 8421076372328126467, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 989322042}
+    - targetCorrespondingSourceObject: {fileID: 8421076372328126467, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 989322049}
   m_SourcePrefab: {fileID: 100100000, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

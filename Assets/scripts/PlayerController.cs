@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     private PlayerJumpController jumpController;
     private PlayerCrouchSlideController crouchSlideController;
     private PlayerGrappleController grappleController;
+    private PlayerDiveController diveController;
 
     public CharacterController Controller => characterController;
     public PlayerLocomotion Locomotion => locomotion;
@@ -20,33 +21,26 @@ public class PlayerController : MonoBehaviour
         jumpController = GetComponent<PlayerJumpController>();
         crouchSlideController = GetComponent<PlayerCrouchSlideController>();
         grappleController = GetComponent<PlayerGrappleController>();
+        diveController = GetComponent<PlayerDiveController>();
     }
 
     private void Update()
     {
         bool isGrappling = grappleController != null && grappleController.IsGrappling;
-        if (isGrappling) return;
+        bool isDiving = diveController != null && diveController.IsDiving;
+        
+        if (isGrappling || isDiving) return; // Grappling and diving override standard movement
 
         locomotion?.TickMovement();
         jumpController?.TickJump();
         crouchSlideController?.TickCrouchSlide();
     }
 
-    // --- Proxy Methods called by external classes (JumpPad, GrapplePoint, CameraController) ---
-    
     public bool IsGrounded() => characterController != null && characterController.isGrounded;
-
     public bool IsCrouching() => crouchSlideController != null && crouchSlideController.IsCrouching;
-
+    public bool IsDiving() => diveController != null && diveController.IsDiving;
     public float GetSlideTilt() => crouchSlideController != null ? crouchSlideController.SlideTilt : 0f;
 
-    public void GrantJump()
-    {
-        jumpController?.TriggerJump();
-    }
-
-    public void ApplyJumpPadBoost(float height)
-    {
-        locomotion?.AddExternalVelocity(Vector3.up * height);
-    }
+    public void GrantJump() => jumpController?.TriggerJump();
+    public void ApplyJumpPadBoost(float height) => locomotion?.AddExternalVelocity(Vector3.up * height);
 }

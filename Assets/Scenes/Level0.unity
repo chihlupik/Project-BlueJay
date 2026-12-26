@@ -354,63 +354,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343917933}
   m_Mesh: {fileID: 0}
---- !u!1001 &496218186
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 8378217444612134813, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_Name
-      value: Yumori
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9155458282421620007, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4507991772fdb69c6970b8f6ab48401d, type: 3}
 --- !u!4 &633565113 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9071138960419723869, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
@@ -508,6 +451,7 @@ MonoBehaviour:
   useFbxRotationOffset: 1
   baseRotX: 0
   fbxRotX: -90
+  footprintShrink: 0.95
   baseSquarePrefab: {fileID: 3884062428777655052, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
   straight2Prefab: {fileID: 4803416262506611878, guid: 2e53b14f838b3a44c89a2316c966b2cb, type: 3}
   straight3Prefab: {fileID: 3383320533600052118, guid: 910ee694e27d6a8e59ebb0af6118941f, type: 3}
@@ -516,7 +460,15 @@ MonoBehaviour:
   crossTPrefab: {fileID: 1465905635230316294, guid: 3ab012cce6e15dc0cb65e963a687a4f3, type: 3}
   crossXPrefab: {fileID: 6465097588591326472, guid: f148e9e8446812b46bd37b4949743050, type: 3}
   zigZagPrefab: {fileID: 6372255328836230684, guid: c10cbef798e58d7009fc6fe2b9457a49, type: 3}
-  finishMarkerPrefab: {fileID: 3884062428777655052, guid: 980efecc406f72e349515e989d4b3ec1, type: 3}
+  finishMarkerPrefab: {fileID: 3500434787014373519, guid: 6bf23c077faca8c4e8aabdde6846d6ec, type: 3}
+  baseRotationOverrides: []
+  showRuntimeDebugPanel: 1
+  debugGizmosEnabled: 1
+  debugDrawOccupiedCells: 1
+  debugDrawAnchors: 1
+  debugDrawPivots: 1
+  debugDrawRendererBounds: 0
+  debugBoundsTolerance: 0.15
 --- !u!4 &1922275551
 Transform:
   m_ObjectHideFlags: 0
@@ -717,5 +669,4 @@ SceneRoots:
   - {fileID: 1922275551}
   - {fileID: 2132829443}
   - {fileID: 343917934}
-  - {fileID: 496218186}
   - {fileID: 1587834542}

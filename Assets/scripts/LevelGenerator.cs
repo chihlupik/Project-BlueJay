@@ -22,7 +22,7 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private float fbxRotX = -90f;
 
     [Header("Placement")]
-    [Tooltip("1 = pieces exactly fill the grid. <1 adds a small gap so decorative mesh overhangs clip less.")]
+    [Tooltip("Kept for compatibility. Rigid multi-cell prefabs fill the grid exactly; anchor-biased shrink shift is no longer used.")]
     [Range(0.5f, 1f)]
     [SerializeField] private float footprintShrink = 1f;
 
@@ -433,6 +433,16 @@ public class LevelGenerator : MonoBehaviour
     {
         var processed = new HashSet<Vector2Int>();
         var cells = new List<Vector2Int>(occupied);
+
+        // Детерминированный порядок обхода: сначала по X, потом по Z.
+        // Убирает случайный разворот 90/180 у симметричных фигур (Straight2, Square2x2, ZigZag),
+        // который раньше зависел от порядка итерации HashSet.
+        cells.Sort((a, b) =>
+        {
+            int cmp = a.x.CompareTo(b.x);
+            return cmp != 0 ? cmp : a.y.CompareTo(b.y);
+        });
+
         PieceDef[] defs = BuildPieceDefinitions();
 
         foreach (PieceDef def in defs)
@@ -561,12 +571,10 @@ public class LevelGenerator : MonoBehaviour
         temp.transform.localScale = prefab.transform.localScale;
 
         Vector3 offset = Vector3.zero;
-        Renderer[] renderers = temp.GetComponentsInChildren<Renderer>();
-        if (renderers != null && renderers.Length > 0)
+        if (TryGetRendererBounds(temp, out Bounds b))
         {
-            Bounds b = renderers[0].bounds;
-            for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
-            offset = b.center;
+            // XZ выравниваем по центру bounds, а Y — по низу (чтобы полы всех кусков были на Y=0).
+            offset = new Vector3(b.center.x, b.min.y, b.center.z);
         }
 
         DestroyImmediate(temp);
@@ -651,13 +659,12 @@ public class LevelGenerator : MonoBehaviour
     /// Сэмплирует занятые клетки меша (0-based координаты его bbox).
     /// Если у prefab'а есть активные коллайдеры — используется ТОЛЬКО Collider.Raycast
     /// (с временным queriesHitBackfaces=true). Промах луча = клетка пустая.
-    /// Fallback на Renderer.bounds — только если коллайдеров нет вообще и дочерних рендереров >1.
     /// </summary>
     private HashSet<Vector2Int> SampleOccupiedCells(GameObject temp, Bounds bounds, int widthCells, int heightCells)
     {
         var result = new HashSet<Vector2Int>();
         Collider[] cols = temp.GetComponentsInChildren<Collider>();
-        Renderer[] renderers = temp.GetComponentsInChildren<Renderer>();
+        Renderer[] renderers = GetMeshRenderers(temp);
         bool hasActiveColliders = HasAnyActiveCollider(cols);
 
         float topY = bounds.max.y + Mathf.Max(1f, gridSize);
@@ -694,7 +701,6 @@ public class LevelGenerator : MonoBehaviour
                     }
                     else if (renderers != null && renderers.Length > 1)
                     {
-                        // Fallback только для составных prefab'ов из нескольких блоков без коллайдеров.
                         for (int i = 0; i < renderers.Length; i++)
                         {
                             Renderer r = renderers[i];
@@ -708,7 +714,6 @@ public class LevelGenerator : MonoBehaviour
                             }
                         }
                     }
-                    // Одиночный Renderer без коллайдеров: форму (L/T/ZigZag) по AABB определить нельзя.
 
                     if (hit) result.Add(new Vector2Int(ix, iz));
                 }
@@ -765,7 +770,6 @@ public class LevelGenerator : MonoBehaviour
         HashSet<Vector2Int> meshCells = SampleOccupiedCells(temp, bounds, widthCells, heightCells);
         DestroyImmediate(temp);
 
-        // Не удалось различить форму (нет коллайдеров + одиночный меш) — 0.
         if (meshCells.Count == 0 || meshCells.Count == widthCells * heightCells)
         {
             prefabBaseRotationCache[prefab] = 0;
@@ -802,13 +806,9 @@ public class LevelGenerator : MonoBehaviour
         Vector3 footprintCenter = FootprintBoundsCenterWorld(anchor, cells, footprintRotY);
         Vector3 boundsOffset = GetPrefabBoundsCenterOffsetRotated(prefab, meshRotY);
 
-        Vector3 anchorCenter = CellCenter(anchor);
-        Vector3 shrinkOffset = Vector3.zero;
-
-        if (footprintShrink < 1f)
-            shrinkOffset = (anchorCenter - footprintCenter) * (1f - footprintShrink);
-
-        return footprintCenter - boundsOffset + shrinkOffset;
+        // footprintShrink больше не двигает anchor-зависимо: для жёстких много-клеточных префабов
+        // это ломало сетку. Позиционирование строго по центру bbox footprint'а.
+        return footprintCenter - boundsOffset;
     }
 
     private Quaternion GetPieceRotation(int rotationY)
@@ -966,19 +966,51 @@ public class LevelGenerator : MonoBehaviour
         return mat;
     }
 
+    private static Renderer[] GetMeshRenderers(GameObject go)
+    {
+        if (go == null) return null;
+
+        Renderer[] all = go.GetComponentsInChildren<Renderer>();
+        if (all == null || all.Length == 0) return all;
+
+        var list = new List<Renderer>(all.Length);
+        for (int i = 0; i < all.Length; i++)
+        {
+            Renderer r = all[i];
+            if (r == null) continue;
+            if (r is MeshRenderer || r is SkinnedMeshRenderer)
+                list.Add(r);
+        }
+
+        return list.Count > 0 ? list.ToArray() : all;
+    }
+
     private static bool TryGetRendererBounds(GameObject go, out Bounds bounds)
     {
         bounds = default;
         if (go == null) return false;
 
-        Renderer[] renderers = go.GetComponentsInChildren<Renderer>();
+        Renderer[] renderers = GetMeshRenderers(go);
         if (renderers == null || renderers.Length == 0) return false;
 
-        bounds = renderers[0].bounds;
-        for (int i = 1; i < renderers.Length; i++)
-            bounds.Encapsulate(renderers[i].bounds);
+        bool any = false;
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            Renderer r = renderers[i];
+            if (r == null) continue;
 
-        return true;
+            if (!any)
+            {
+                bounds = r.bounds;
+                any = true;
+            }
+            else
+            {
+                bounds.Encapsulate(r.bounds);
+            }
+        }
+
+        return any;
     }
 
     private Bounds GetExpectedWorldBounds(PlacedPiece p)
@@ -1093,11 +1125,6 @@ public class LevelGenerator : MonoBehaviour
         return cells.Length < bboxCells;
     }
 
-    /// <summary>
-    /// Безопасная проверка покрытия клеток.
-    /// При наличии активных коллайдеров — только Collider.Raycast (queriesHitBackfaces=true).
-    /// Никакого fallback на AABB одиночного меша.
-    /// </summary>
     private bool CheckCellCoverage(GameObject instance, PlacedPiece p)
     {
         if (!TryGetRendererBounds(instance, out Bounds actualBounds)) return true;
@@ -1121,7 +1148,7 @@ public class LevelGenerator : MonoBehaviour
         float rayLen = actualBounds.size.y + Mathf.Max(2f, gridSize * 2f) + 5f;
 
         Collider[] cols = instance.GetComponentsInChildren<Collider>();
-        Renderer[] renderers = instance.GetComponentsInChildren<Renderer>();
+        Renderer[] renderers = GetMeshRenderers(instance);
         bool hasActiveColliders = HasAnyActiveCollider(cols);
 
         bool prevBackfaces = Physics.queriesHitBackfaces;
@@ -1179,7 +1206,6 @@ public class LevelGenerator : MonoBehaviour
                     }
                     else
                     {
-                        // Одиночный меш без коллайдеров — проверить форму по клеткам невозможно.
                         continue;
                     }
 

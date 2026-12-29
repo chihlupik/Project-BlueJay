@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: eeb1b95a48b47f44991cc0648bd9edde
+guid: 67db7ef381901053ba8d1c9a6bfc4bd0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PSX_Book_Mat
+    second: {fileID: 2100000, guid: acc676943da3e186ea6aaa6b0c24602b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

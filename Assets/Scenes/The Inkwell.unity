@@ -411,6 +411,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1602913018 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8421076372328126467, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+  m_PrefabInstance: {fileID: 2132829443}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1602913023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602913018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d84db84b1ff2831d79e32287c7332a33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathHandler
+  deathHeight: -25
+  sceneToLoad: The Margin
+  blackHoldDuration: 0.35
+  fadeDuration: 2
+  gaussianSigma: 0.16
+  useEyelidBars: 1
+  maxShakePosition: 0.12
+  maxShakeAngle: 3.5
+  shakeFrequency: 18
+  shakeRampPower: 0.7
+  deathSound: {fileID: 0}
+  maxVolume: 1
+  audioRampPower: 1
+  generateFallbackSound: 1
 --- !u!1 &1922275549
 GameObject:
   m_ObjectHideFlags: 0
@@ -659,7 +690,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8421076372328126467, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1602913023}
   m_SourcePrefab: {fileID: 100100000, guid: 27b7b27555d5d834d987e147ac929048, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
